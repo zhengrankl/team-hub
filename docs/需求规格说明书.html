@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>团队管理系统 需求规格说明书</title>
+<style>
+  :root { --ink: #1f2937; --accent: #1d4ed8; --line: #cbd5e1; --muted: #64748b; }
+  @page { @top-right { content: "团队管理系统 需求规格说明书 v1.0"; }
+          @bottom-center { content: counter(page) " / " counter(pages); } }
+  @page cover { @top-right { content: none; } @bottom-center { content: none; } }
+  section[role="cover"] { page: cover; }
+  body { font-family: "宋体", SimSun, serif; color: var(--ink); font-size: 10.5pt; line-height: 1.6; }
+  h1 { font-family: "黑体", SimHei, sans-serif; font-size: 18pt; color: var(--accent); margin-top: 18pt; margin-bottom: 8pt; }
+  h2 { font-family: "黑体", SimHei, sans-serif; font-size: 14pt; color: var(--accent); margin-top: 14pt; margin-bottom: 6pt; }
+  h3 { font-family: "黑体", SimHei, sans-serif; font-size: 12pt; margin-top: 10pt; margin-bottom: 4pt; }
+  p { margin-top: 3pt; margin-bottom: 6pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6pt; margin-bottom: 10pt; font-size: 9.5pt; }
+  th { background-color: #e8f0fe; border: 1px solid var(--line); padding: 5pt; font-family: "黑体", SimHei, sans-serif; text-align: left; }
+  td { border: 1px solid var(--line); padding: 5pt; vertical-align: top; }
+  ul, ol { margin-top: 3pt; margin-bottom: 6pt; }
+  li { margin-bottom: 3pt; }
+  .cover-title { font-family: "黑体", SimHei, sans-serif; font-size: 28pt; color: var(--accent); text-align: center; margin-top: 160pt; }
+  .cover-sub { font-family: "黑体", SimHei, sans-serif; font-size: 16pt; text-align: center; color: var(--muted); margin-top: 12pt; }
+  .cover-meta { margin-top: 120pt; width: 70%; margin-left: auto; margin-right: auto; }
+  .cover-note { text-align: center; color: var(--muted); margin-top: 40pt; font-size: 10pt; }
+</style>
+</head>
+<body>
+<section role="cover">
+  <p class="cover-title">团队管理系统</p>
+  <p class="cover-sub">需求规格说明书（评审稿 v1.0）</p>
+  <p class="cover-note">组织定位 · 业务协同 · 目标规划 · 项目风险 · 公共事务 · 组织氛围</p>
+  <table class="cover-meta">
+    <tr><td><strong>文档名称</strong></td><td>团队管理系统需求规格说明书</td></tr>
+    <tr><td><strong>版本号</strong></td><td>v1.0</td></tr>
+    <tr><td><strong>文档状态</strong></td><td>评审稿（待确认项以【待确认】标注）</td></tr>
+    <tr><td><strong>编制日期</strong></td><td>2026-12-28</td></tr>
+    <tr><td><strong>适用范围</strong></td><td>部门级团队管理，覆盖组织、协同、目标、项目风险、公共事务、组织氛围</td></tr>
+    <tr><td><strong>修订记录</strong></td><td>v1.0 初稿（2026-12-28）</td></tr>
+  </table>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1>1. 项目背景与目标</h1>
+<p>部门管理信息分散在文档、表格与群聊中，存在组织定位不清、协同接口不明、目标与执行脱节、风险靠口头跟踪、公共事务责任不清、文化成果难以沉淀等问题。本系统以部门为主轴、责任人为贯穿线索，建立"定位 → 协同 → 目标 → 执行 → 风险 → 文化"的一体化管理闭环，实现信息一处维护、进度自动汇总、风险可预警、责任可追溯。</p>
+
+<h1>2. 范围与边界</h1>
+<ul>
+  <li><strong>包含</strong>：6 大模块、首页综合驾驶舱、人员/部门基础数据、附件与图片、权限控制、操作日志。</li>
+  <li><strong>不包含</strong>【待确认】：考勤/绩效核算、审批流引擎、财务报销、与 OA/Jira/飞书的双向同步（列入二期评估）。</li>
+  <li><strong>数据来源</strong>【待确认】：初期以手工录入 + Excel 导入为主，预留外部系统对接接口。</li>
+</ul>
+
+<h1>3. 用户角色与权限</h1>
+<table>
+  <tr><th>角色</th><th>权限</th></tr>
+  <tr><td>系统管理员</td><td>全部配置、账号与权限、数据导入导出、日志查看</td></tr>
+  <tr><td>部门负责人</td><td>本部门全部模块编辑、目标下达、风险定级、数据看板</td></tr>
+  <tr><td>责任人/员工</td><td>查看本部门信息；编辑自己负责的项目风险、公共事务、目标进度；发布风采/团建内容</td></tr>
+  <tr><td>协同部门接口人</td><td>只读本部门及协同关系视图【待确认】</td></tr>
+</table>
+<p>权限粒度：读=部门级，写=责任人级，所有编辑留痕（谁、何时、改了什么）。</p>
+
+<h1>4. 总体业务模型</h1>
+<p>模块流转关系：1 组织定位 → 2 业务范围与协同 → 6 年度规划与目标 → 3 项目 TopN 风险问题 / 5 公共事务及年度目标 → 首页驾驶舱与 4 组织氛围；模块 3、5 的进度与风险回流至模块 6，模块 4 的文化成果反哺年度规划。</p>
+<p><strong>核心约束</strong>：模块 3 的风险/问题和模块 5 的公共事务必须关联至少一个年度目标或责任人；模块 6 的目标完成度由下挂项目与事务自动汇总，避免重复填报。</p>
+
+<h1>5. 功能需求</h1>
+
+<h2>FR-1 部门在组织中的位置</h2>
+<ul>
+  <li><strong>内容</strong>：组织架构树（上级部门、平级部门、下属团队）、部门编号、部门定位一句话、负责人、编制与实际人数、成立日期、部门职责摘要。</li>
+  <li><strong>规则</strong>：树形结构支持多级；调整上级部门时校验不形成环；部门负责人必须是系统用户。</li>
+  <li><strong>验收</strong>：任意节点可展示"从根到当前"的完整路径；变更组织树后所有引用处同步更新。</li>
+</ul>
+
+<h2>FR-2 业务范围、协同周边部门及关系示意图</h2>
+<ul>
+  <li><strong>内容</strong>：业务清单（业务名称、范围描述、边界/不负责事项、输入输出）、协同关系（协同部门、协同事项、协同类型：上下游/共享支撑/联合项目、频率、我方接口人、对方接口人、痛点备注）。</li>
+  <li><strong>示意图</strong>：关系图以本部门为中心，节点为周边部门，连线标注协同事项与方向，支持按协同类型筛选、点击连线查看详情；同时提供矩阵表视图。</li>
+  <li><strong>验收</strong>：新增/编辑协同关系后示意图实时刷新；悬停或点击可看到协同内容与双方接口人。</li>
+</ul>
+
+<h2>FR-3 项目管理 TopN 风险及问题</h2>
+<ul>
+  <li><strong>内容</strong>：所属项目、关联年度目标、类型（风险/问题）、描述、等级（高/中/低）、影响范围、紧急度、责任人、应对措施、计划完成日、状态（待处理/处理中/已关闭）、关闭日期与结论。</li>
+  <li><strong>规则</strong>【待确认】：N 默认取 5（可配置为 3/5/10）；排序 = 等级权重 × 影响面 × 逾期天数；高等级且逾期项置顶标红；已关闭项移出 TopN 但保留历史。</li>
+  <li><strong>验收</strong>：TopN 列表排序正确；逾期自动高亮；支持按等级、状态、责任人、项目筛选；支持导出。</li>
+</ul>
+
+<h2>FR-4 组织氛围</h2>
+<ul>
+  <li><strong>子栏目</strong>：① 团队风采（标题、图文、发布时间、发布人、标签）；② 部门荣誉榜（荣誉名称、级别、授予方、获奖时间、获奖人/团队、证书附件）；③ 团建活动总结（活动名称、时间地点、参与人数、经费摘要【待确认】、照片集、总结正文）。</li>
+  <li><strong>规则</strong>：仅部门成员可发布，管理员审核【待确认】；图片支持多图上传与压缩；按时间倒序。</li>
+  <li><strong>验收</strong>：三类内容可独立增删改查、支持图片预览；首页驾驶舱可抽取最新动态与荣誉数。</li>
+</ul>
+
+<h2>FR-5 公共事务及责任人、职责及年度目标</h2>
+<ul>
+  <li><strong>内容</strong>：事务分类（行政/IT/财务/人力/安全/文化等）、事务名称、职责说明、责任人、协作人、服务范围、年度目标、衡量标准、当前完成度、年度进展记录。</li>
+  <li><strong>规则</strong>：一个责任人可承担多项事务；事务必须指定唯一主责任人；年度目标可绑定具体交付物与季度节点。</li>
+  <li><strong>验收</strong>：提供"按事务"和"按责任人"双视图；责任人视图自动汇总其名下全部事务与目标；进度条与进展记录一致。</li>
+</ul>
+
+<h2>FR-6 部门年度工作规划、目标、责任人</h2>
+<ul>
+  <li><strong>内容</strong>：年度主题与指导思想、部门总目标、分解目标（目标描述、类型 OKR/KPI、量化指标、目标值、权重、责任人、协同人、起止时间、季度里程碑、进度百分比、状态）、关键举措、关联项目/事务。</li>
+  <li><strong>规则</strong>：总目标权重之和 = 100%，子目标权重可校验；进度支持手动填报与由下挂项目/事务自动计算两种模式【待确认】；支持年度复制生成下一年规划。</li>
+  <li><strong>验收</strong>：目标树可展开到项目/事务层级；完成度汇总数值与明细一致；可按季度查看达成情况。</li>
+</ul>
+
+<h2>FR-7 首页综合驾驶舱</h2>
+<p>组织定位卡 + 协同部门数、年度目标整体达成率、项目 TopN 风险红黄绿灯、公共事务进度、最近荣誉与团建动态；支持按部门/年度切换。</p>
+
+<h1>6. 核心数据实体</h1>
+<p>部门 Dept、用户 User、协同关系 DeptCollaboration、年度目标 AnnualGoal、项目 Project、风险/问题 ProjectRisk、公共事务 PublicAffair、风采/荣誉/团建 CultureContent、附件 Attachment、操作日志 AuditLog。</p>
+<p>关键关联：ProjectRisk.goal_id → AnnualGoal；PublicAffair.goal_id → AnnualGoal；各业务表 owner_id → User；DeptCollaboration.target_dept_id → Dept。</p>
+
+<h1>7. 非功能需求</h1>
+<table>
+  <tr><th>类别</th><th>要求</th></tr>
+  <tr><td>性能</td><td>常规页面首屏 ≤ 2s，列表查询 ≤ 1s，支持 500 用户 / 50 部门 / 2000 条记录量级</td></tr>
+  <tr><td>安全</td><td>登录鉴权、角色权限校验、防越权、密码加密存储、操作日志留存 ≥ 1 年</td></tr>
+  <tr><td>易用性</td><td>支持 Chrome/Edge，主要操作 ≤ 3 步；Excel 批量导入导出；表格与图形双视图</td></tr>
+  <tr><td>可维护性</td><td>字典化配置（风险等级、事务分类、协同类型、TopN 值），后台可调整</td></tr>
+</table>
+
+<h1>8. 评审待确认清单</h1>
+<ol>
+  <li>部署形态与技术栈：Web 后台 / 是否需移动端；内网还是公网。</li>
+  <li>用户规模与组织范围：单部门试点还是全公司多部门，是否需要按部门数据隔离。</li>
+  <li>TopN 的 N 值、风险排序与定级标准、是否按季度滚动重置。</li>
+  <li>内容发布是否需要审核；图片存储与单文件大小限制。</li>
+  <li>是否需要对接 OA / 飞书 / 企业微信 / Jira，是否需要单点登录。</li>
+  <li>年度目标进度：自动汇总还是手动填报，权重与考核是否挂钩。</li>
+  <li>优先级与排期：是否按"骨架 → 业务运转 → 文化展示"三期交付。</li>
+</ol>
+</section>
+</body>
+</html>

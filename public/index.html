@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队管理系统 · 本地部署版</title>
+  <link rel="stylesheet" href="styles.css?v=20270101a">
+</head>
+<body>
+<div class="app" id="appShell" style="display:none">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="brand-icon">团</div>
+        <div>
+          <div class="brand-name">团队管理系统</div>
+          <div class="brand-sub">Team Management Hub · 本地版</div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot" id="sidebarFoot">本地服务器存储 · 数据按账号隔离</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="page-title" id="pageTitle">首页驾驶舱</div>
+      </div>
+      <div class="topbar-right">
+        <select class="select-sm" id="deptSelect" title="当前部门"></select>
+        <select class="select-sm" id="yearSelect" title="年度"></select>
+        <span class="badge badge-green" id="syncBadge">已连接</span>
+        <button class="btn" id="btnExport" title="导出当前全部数据">导出</button>
+        <button class="btn" id="btnImport" title="导入 JSON 数据">导入</button>
+        <button class="btn btn-ghost" id="btnReset" title="恢复演示数据">重置</button>
+        <button class="user-chip" id="userChip" title="点击修改密码"></button>
+        <button class="btn btn-ghost" id="btnLogout">退出</button>
+        <input type="file" id="fileImport" accept="application/json" style="display:none">
+      </div>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="brand-icon" style="width:46px;height:46px;font-size:20px;margin:0 auto 16px">团</div>
+    <h1>团队管理系统</h1>
+    <p class="login-sub">组织定位 · 业务协同 · 项目风险 · 公共事务 · 年度规划 · 组织氛围</p>
+    <p class="login-hint">本地部署版：使用本机服务端账号登录，业务数据保存在服务器 data 目录。</p>
+    <form class="login-form" id="loginForm" autocomplete="on">
+      <input class="input login-input" id="loginUser" name="username" placeholder="用户名" autocomplete="username" required>
+      <input class="input login-input" id="loginPass" name="password" type="password" placeholder="密码" autocomplete="current-password" required>
+      <button class="btn btn-primary login-btn" id="btnLogin" type="submit">登录</button>
+    </form>
+    <p class="login-error" id="loginError"></p>
+    <p class="login-tip" id="loginTip">首次启动默认账号 admin / admin123，可在服务器上通过 <code>node server.js --add-user</code> 添加账号。</p>
+  </div>
+</div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">编辑</h3>
+      <button class="btn btn-ghost" id="modalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="seed.js?v=20270101a"></script>
+<script src="local-api.js?v=20270101a"></script>
+<script src="app.js?v=20270101a"></script>
+</body>
+</html>

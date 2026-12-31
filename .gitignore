@@ -1,0 +1,15 @@
+# Runtime data
+data/db.json
+data/db.json.tmp
+data/db.json.broken-*
+
+# Dependencies & logs
+node_modules/
+*.log
+.DS_Store
+
+# Workspace / release artifacts
+.workbuddy/
+.wbapp_*.genie
+*.tar.gz
+*.zip

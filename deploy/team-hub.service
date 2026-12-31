@@ -1,0 +1,17 @@
+[Unit]
+Description=Team Hub Local (团队管理系统 本地部署版)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/team-hub
+ExecStart=/usr/bin/node /opt/team-hub/server.js
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=HOST=0.0.0.0
+Environment=DATA_DIR=/opt/team-hub/data
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
